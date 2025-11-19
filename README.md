@@ -1,16 +1,104 @@
-# React + Vite
+# 🖼️ React Picsum Gallery with Pagination
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a basic React application that fetches images from the **Picsum API** (`https://picsum.photos/`) and displays them in a gallery format with **pagination** controls.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## React Compiler
+* **Fetches Images:** Retrieves a list of images (10 per page) using the `axios` library.
+* **Dynamic Pagination:** Allows navigation between pages using "Prev" and "Next" buttons.
+* **Loading State:** Displays a "Loading..." message while new data is being fetched.
+* **Image Card Component:** Uses a separate `Card` component to display each image, its author, and a link to the original source.
+* **Responsive Design:** Uses Tailwind CSS classes (implied by the class names like `bg-black`, `flex-wrap`, `h-screen`, etc.).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 💻 Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **React:** For building the user interface.
+* **Axios:** For making HTTP requests to the Picsum API.
+* **Tailwind CSS (Implied):** Used for styling (based on class names like `bg-black`, `text-amber-400`, etc.).
+
+---
+
+## 📁 Project Structure
+
+```
+/src
+├─ components
+│ └─ Card.jsx
+├─ App.jsx
+├─ main.jsx
+└─ index.css
+
+/public
+package.json
+tailwind.config.js
+README.md
+```
+
+This project consists of two main React components:
+
+### 1. `App.jsx`
+
+The main application component handles the state, data fetching, and layout.
+
+* It uses the `useState` hook to manage the list of images (`userData`) and the current page number (`index`).
+* The `useEffect` hook calls the `getData` function whenever the `index` (page number) changes.
+* The `getData` function uses `axios` to fetch 10 images for the current page from the endpoint:
+    `https://picsum.photos/v2/list?page=${index}&limit=10`
+* It renders the main gallery container, the images (mapped to `Card` components), and the pagination buttons.
+
+### 2. `components/Card.jsx`
+
+A reusable functional component responsible for rendering an individual image item.
+
+* It receives the image data (`elem`) as a prop.
+* It displays the image using `elem.download_url` and the author's name (`elem.author`).
+* The image is wrapped in an anchor tag that links to the image's source page (`elem.url`) and opens in a new tab.
+
+---
+
+## 🚀 Setup and Running Locally
+
+1.  **Clone the repository** (Assuming this code is part of a larger project):
+    ```bash
+    git clone [your-repo-link]
+    cd [your-project-directory]
+    ```
+
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+    *Note: This project requires `react`, `react-dom`, and `axios` to be installed.*
+
+3.  **Run the application**:
+    ```bash
+    npm start
+    # or
+    yarn start
+    ```
+
+The application should now be running in your browser, typically at `http://localhost:3000`.
+
+---
+
+## 🔑 Key Code Snippets
+
+### Data Fetching in `App.jsx`
+
+```javascript
+const getData = async () => {
+    const response = await axios.get(
+      `https://picsum.photos/v2/list?page=${index}&limit=10`
+    );
+    setUserData(response.data);
+  };
+
+useEffect(function(){
+    getData()
+  },[index]) // Re-runs the effect whenever 'index' changes
